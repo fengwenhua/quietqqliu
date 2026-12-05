@@ -8,7 +8,7 @@ import java.lang.reflect.Method;
 import io.github.libxposed.api.XposedModule;
 
 /**
- * UI-01 更新弹窗（QQ浏览器 20.7.5.5035）。
+ * UI-01 更新弹窗（QQ浏览器 20.8.5.5057）。
  *
  * <p>升级对话框的唯一入口是 {@code UpgradeDialogActivity.launch(Context, UpgradeStrategy)}；
  * 红点由 {@code UpgradeService.canShowRedDot(Type)} 决定。跳过 launch 并关闭红点后

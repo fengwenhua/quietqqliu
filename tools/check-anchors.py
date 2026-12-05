@@ -18,7 +18,7 @@
 必需锚点缺失时退出码为 1。脚本只依赖 Python 标准库，不加载、不执行目标
 DEX 中的任何代码，也不会修改 APK。
 
-适配基线：QQ浏览器 20.7.5.5035（versionCode 20750500，34 个 Dex）。
+适配基线：QQ浏览器 20.8.5.5057（versionCode 20850501，34 个 Dex）。
 APK 升级后先跑这个脚本：哪些类/方法名/参数个数变了，日志会对得很清楚。
 """
 import os
@@ -89,16 +89,17 @@ ANCHORS = [
     ('com.tencent.mtt.boot.browser.splash.v2.ams.a', 'J', 3, 'AD-01 AMS 决策 J', True),
     ('com.tencent.mtt.boot.browser.splash.v2.ams.a', 'f', 1, 'AD-01 AMS 决策 f', True),
     ('com.tencent.mtt.boot.browser.splash.v2.ams.a', 'i', 3, 'AD-01 AMS 素材加载', True),
-    ('com.tencent.mtt.boot.browser.splash.ams.AmsSplashAdkImpl', 't', 3, 'AD-01 适配器 load', False),
-    ('com.tencent.mtt.boot.browser.splash.ams.AmsSplashAdkImpl', 'E', 7, 'AD-01 适配器 show', False),
-    ('com.tencent.mtt.boot.browser.splash.ams.AmsSplashAdkImpl', 'L', 6, 'AD-01 适配器 show', False),
-    ('com.tencent.mtt.boot.browser.splash.ams.AmsSplashAdkImpl', 'c', 6, 'AD-01 适配器 show', False),
-    ('com.tencent.mtt.boot.browser.splash.ams.AmsSplashAdkImpl', 'b', 2, 'AD-01 适配器 attach', False),
-    ('com.tencent.mtt.boot.browser.splash.ams.AmsSplashAdkImpl', 'F', 4, 'AD-01 适配器 load', False),
-    ('com.tencent.mtt.boot.browser.splash.ams.AmsSplashAdkImpl', 'M', 3, 'AD-01 适配器 show', False),
-    ('com.tencent.mtt.boot.browser.splash.ams.AmsSplashAdkImpl', 'G', 0, 'AD-01 适配器能力', False),
-    ('com.tencent.mtt.boot.browser.splash.ams.AmsSplashAdkImpl', 'H', 0, 'AD-01 适配器能力', False),
-    ('com.tencent.mtt.boot.browser.splash.ams.AmsSplashAdkImpl', 'I', 0, 'AD-01 适配器能力', False),
+    ('com.tencent.mtt.boot.browser.splash.ams.AmsSplashAdkImpl', 't', 1, 'AD-01 适配器事件参数', False),
+    ('com.tencent.mtt.boot.browser.splash.ams.AmsSplashAdkImpl', 'H', 7, 'AD-01 适配器 init', False),
+    ('com.tencent.mtt.boot.browser.splash.ams.AmsSplashAdkImpl', 'I', 4, 'AD-01 适配器 init', False),
+    ('com.tencent.mtt.boot.browser.splash.ams.AmsSplashAdkImpl', 'P', 6, 'AD-01 适配器 preload', False),
+    ('com.tencent.mtt.boot.browser.splash.ams.AmsSplashAdkImpl', 'c', 6, 'AD-01 适配器 init', False),
+    ('com.tencent.mtt.boot.browser.splash.ams.AmsSplashAdkImpl', 'b', 2, 'AD-01 适配器 show', False),
+    ('com.tencent.mtt.boot.browser.splash.ams.AmsSplashAdkImpl', 'd', 1, 'AD-01 适配器 fetch', False),
+    ('com.tencent.mtt.boot.browser.splash.ams.AmsSplashAdkImpl', 'u', 2, 'AD-01 适配器 loadParams', False),
+    ('com.tencent.mtt.boot.browser.splash.ams.AmsSplashAdkImpl', 'v', 3, 'AD-01 适配器 loadParams', False),
+    ('com.tencent.mtt.boot.browser.splash.ams.AmsSplashAdkImpl', 'O', 0, 'AD-01 适配器 preload', False),
+    ('com.tencent.mtt.boot.browser.splash.ams.AmsSplashAdkImpl', 'Q', 3, 'AD-01 适配器 request', False),
     ('com.tencent.mtt.boot.browser.splash.v2.rmp.c', 'w', 2, 'AD-01 RMP 展示判定', False),
     ('com.tencent.mtt.boot.browser.splash.v2.rmp.c', 'z', 2, 'AD-01 RMP 展示判定', False),
     ('com.tencent.mtt.boot.browser.splash.v2.rmp.c', 'g', 0, 'AD-01 RMP 入口', False),
@@ -163,11 +164,14 @@ ANCHORS = [
     ('com.tencent.mtt.nvf.business.ad.NVFAdHolder', 'z', 5, 'AD-05 广告绑定', True),
     ('com.tencent.mtt.nvf.business.ad.NVFAdHolder', 'L', 1, 'AD-05 广告绑定', True),
     ('com.tencent.mtt.nvf.business.ad.NVFAdHolder', 'N', 1, 'AD-05 广告绑定', True),
-    ('com.tencent.mtt.nvf.business.ad.logic.AdVideoLogic', 'T1', 1, 'AD-05 广告视频', True),
-    ('com.tencent.mtt.nvf.business.ad.logic.AdVideoLogic', 'h2', 0, 'AD-05 广告视频', True),
-    ('com.tencent.mtt.nvf.business.ad.logic.AdVideoLogic', 'i2', 0, 'AD-05 广告视频', True),
-    ('com.tencent.mtt.nvf.business.ad.logic.AdBlockLogic', 'A1', 0, 'AD-05 倒计时/锁', True),
-    ('com.tencent.mtt.nvf.business.ad.logic.AdBlockLogic', 'D1', 0, 'AD-05 倒计时/锁', True),
+    ('com.tencent.mtt.nvf.business.ad.logic.AdVideoLogic', 'R1', 1, 'AD-05 广告绑定入口', True),
+    ('com.tencent.mtt.nvf.business.ad.logic.AdVideoLogic', 'T1', 2, 'AD-05 广告预加载', True),
+    ('com.tencent.mtt.nvf.business.ad.logic.AdVideoLogic', 'n2', 2, 'AD-05 广告预加载', False),
+    ('com.tencent.mtt.nvf.business.ad.logic.AdVideoLogic', 'o2', 2, 'AD-05 广告预加载', False),
+    ('com.tencent.mtt.nvf.business.ad.logic.AdBlockLogic', 'y1', 0, 'AD-05 广告遮挡开始', True),
+    ('com.tencent.mtt.nvf.business.ad.logic.AdBlockLogic', 'f2', 1, 'AD-05 输入锁/startBlock', True),
+    ('com.tencent.mtt.nvf.business.ad.logic.AdBlockLogic', 'e2', 0, 'AD-05 遮挡处理', False),
+    ('com.tencent.mtt.nvf.business.ad.logic.AdBlockLogic', 'a2', 0, 'AD-05 遮挡处理', False),
 
     # AD-06 激励视频
     ('com.tencent.mtt.browser.video.adreward.RewardAdController', 'V0', 2, 'AD-06 展示', True),
@@ -260,6 +264,13 @@ ANCHORS = [
      'onLayout', 5, 'AD-14 横向轮播卡片布局', True),
     ('com.tencent.mtt.hippy.dom.b',
      'W', 3, 'AD-14 Hippy FlexNode 高度置 0', True),
+    # AD-15 搜索结果广告
+    ('com.tencent.mtt.searchdirect.core.list.SectionListAdapter',
+     'G', 2, 'AD-15 搜索结果 section 提交', True),
+    ('com.tencent.mtt.searchdirect.core.model.i', 'a', 0, 'AD-15 section rows', False),
+    ('com.tencent.mtt.searchdirect.core.model.i', 'b', 0, 'AD-15 section type', False),
+    ('com.tencent.mtt.searchresult.webview.SearchResultWebViewInternal',
+     'onPageFinished', 2, 'AD-15 搜狗结果页广告卡过滤', True),
 
     # UI-01 更新弹窗
     ('com.tencent.upgrade.ui.UpgradeDialogActivity', 'launch', 2, 'UI-01 升级对话框', True),

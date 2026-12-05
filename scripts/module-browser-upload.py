@@ -4,11 +4,11 @@
 Uses an already authenticated macOS Chrome tab. The script never reads or
 prints cookies, tokens or CSRF values. It expects the main GitHub Release to
 be public and byte-identical to the local dist assets, then fills the module
-repository release editor and uploads the same APK + checksum.
+repository release editor and uploads the same APK + SHA256SUMS.
 
 Usage:
     open -a 'Google Chrome' \
-      'https://github.com/Xposed-Modules-Repo/io.github.fengwenhua.quietqqliu/releases/new?tag=4-0.2.2&title=0.2.2'
+      'https://github.com/Xposed-Modules-Repo/io.github.fengwenhua.quietqqliu/releases/new?tag=8-0.3.0&title=0.3.0'
     python3 scripts/module-browser-upload.py inspect
     python3 scripts/module-browser-upload.py upload
     python3 scripts/module-browser-upload.py publish
@@ -72,13 +72,26 @@ def state():
 
 def files_for(stamp):
     name = "quietqqliu-%s.apk" % stamp["versionName"]
-    apk = ROOT / "dist" / ("xposed-" + stamp["versionName"]) / name
-    sha = apk.with_name(name + ".sha256")
-    if not apk.is_file() or not sha.is_file():
-        raise RuntimeError("Run the release workflow and place the verified APK/checksum under dist/")
+    apk_candidates = [
+        ROOT / "dist" / ("xposed-" + stamp["versionName"]) / name,
+        ROOT / "dist" / name,
+    ]
+    apk = next((p for p in apk_candidates if p.is_file()), None)
+    if apk is None:
+        raise RuntimeError("Run the release workflow and place the verified APK under dist/")
+    sha_candidates = [apk.parent / "SHA256SUMS", ROOT / "dist" / "SHA256SUMS"]
+    sha = next((p for p in sha_candidates if p.is_file()), None)
+    if sha is None:
+        raise RuntimeError("Missing SHA256SUMS next to the verified APK")
     digest = hashlib.sha256(apk.read_bytes()).hexdigest()
-    if sha.read_text().strip().split()[0] != digest:
-        raise RuntimeError("Local checksum does not match the APK")
+    recorded = None
+    for line in sha.read_text().splitlines():
+        parts = line.split()
+        if len(parts) >= 2 and parts[-1].lstrip("*") == name:
+            recorded = parts[0]
+            break
+    if recorded != digest:
+        raise RuntimeError("SHA256SUMS does not match the APK")
     return [apk, sha]
 
 

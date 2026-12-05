@@ -111,8 +111,7 @@ jobs:
           mkdir -p dist
           apk="app/build/outputs/apk/release/app-release.apk"
           cp "$apk" "dist/quietqqliu-$VERSION.apk"
-          (cd dist && sha256sum "quietqqliu-$VERSION.apk" > "quietqqliu-$VERSION.apk.sha256")
-          cp dist/"quietqqliu-$VERSION.apk.sha256" dist/SHA256SUMS
+          (cd dist && sha256sum "quietqqliu-$VERSION.apk" > SHA256SUMS)
           ls -la dist
 
       - name: Upload signed artifact
@@ -147,7 +146,7 @@ jobs:
           module_tag="$VERSION_CODE-$VERSION"
           gh release create "$module_tag" \
             dist/"quietqqliu-$VERSION.apk" \
-            dist/"quietqqliu-$VERSION.apk.sha256" \
+            dist/SHA256SUMS \
             --repo Xposed-Modules-Repo/io.github.fengwenhua.quietqqliu \
             --title "$VERSION" \
             --notes-file "docs/release-notes/release-notes-$VERSION.md"

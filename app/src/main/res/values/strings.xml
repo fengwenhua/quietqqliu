@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">QQ浏览器静净 (QuietQQliu)</string>
     <string name="app_subtitle">v%1$s</string>
-    <string name="app_description">让QQ浏览器安静下来：去掉开屏、信息流、小说、听书与「我的」页面广告。</string>
+    <string name="app_description">让QQ浏览器安静下来：去掉开屏、信息流、小说、听书、搜索结果与「我的」页面广告。</string>
     <string name="app_target_name">QQ浏览器</string>
 
     <!-- 状态卡 -->
@@ -85,6 +85,8 @@
     <string name="f_ad_mine_carousel_summary">隐藏小说频道「我的」页的整张轮播卡片（含广告、运营和 VIP 卡）</string>
     <string name="f_ad_mask_pendant_title">热启动全屏/悬浮广告</string>
     <string name="f_ad_mask_pendant_summary">拦截热启动后的全屏倒计时广告，以及倒计时结束缩到右下角的悬浮挂件</string>
+    <string name="f_ad_search_title">搜索结果广告</string>
+    <string name="f_ad_search_summary">移除搜索结果里的广告卡片与「广告」标识区块</string>
 
     <!-- 界面精简 -->
     <string name="f_ui_update_dialog_title">更新弹窗屏蔽</string>

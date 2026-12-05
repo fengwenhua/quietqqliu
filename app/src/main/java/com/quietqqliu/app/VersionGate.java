@@ -8,11 +8,11 @@ package com.quietqqliu.app;
  */
 public final class VersionGate {
 
-    /** QQ浏览器 20.7.5.5035（versionCode 20750500）：静态分析基线。 */
-    public static final String SUPPORTED_VERSION = "20.7.5.5035";
+    /** QQ浏览器 20.8.5.5057（versionCode 20850501）：静态分析基线。 */
+    public static final String SUPPORTED_VERSION = "20.8.5.5057";
 
     /** 对应的 versionCode。 */
-    public static final long SUPPORTED_VERSION_CODE = 20750500L;
+    public static final long SUPPORTED_VERSION_CODE = 20850501L;
 
     private VersionGate() {
     }

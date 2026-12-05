@@ -15,7 +15,7 @@ import java.lang.reflect.Method;
 import io.github.libxposed.api.XposedModule;
 
 /**
- * AD-14 小说频道「我的」页轮播位（QQ浏览器 20.7.5.5035）。
+ * AD-14 小说频道「我的」页轮播位（QQ浏览器 20.8.5.5057）。
  *
  * <p>小说频道的「我的」页是 Hippy 页面，轮播卡片由 JS 的 Banner 组件渲染，
  * 不是一个带资源 id 的原生 ViewPager。卡片内是 Hippy 的横向 ScrollView +

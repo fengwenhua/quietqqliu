@@ -9,7 +9,7 @@ import io.github.libxposed.api.XposedInterface;
 import io.github.libxposed.api.XposedModule;
 
 /**
- * AD-08 摇一摇/扭转跳转（QQ浏览器 20.7.5.5035）。
+ * AD-08 摇一摇/扭转跳转（QQ浏览器 20.8.5.5057）。
  *
  * <p>信息流广告的传感器逻辑统一收敛在 {@code ShakeManagerService}：
  * {@code register()} 注册加速度计，{@code setShakeListener(f)} 绑定跳转回调。

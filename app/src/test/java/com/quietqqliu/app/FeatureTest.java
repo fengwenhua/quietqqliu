@@ -42,13 +42,14 @@ public class FeatureTest {
         EXPECTED_IDS.put("ad_vip", "AD-12");
         EXPECTED_IDS.put("ad_mask_pendant", "AD-13");
         EXPECTED_IDS.put("ad_mine_carousel", "AD-14");
+        EXPECTED_IDS.put("ad_search", "AD-15");
         EXPECTED_IDS.put("ui_update_dialog", "UI-01");
         EXPECTED_IDS.put("pv_clipboard_ad", "PV-01");
     }
 
     @Test
-    public void sixteenFeaturesPresent() {
-        assertEquals("Feature 数量必须是 16", 16, Feature.values().length);
+    public void seventeenFeaturesPresent() {
+        assertEquals("Feature 数量必须是 17", 17, Feature.values().length);
     }
 
     @Test

@@ -8,7 +8,7 @@ import java.lang.reflect.Method;
 import io.github.libxposed.api.XposedModule;
 
 /**
- * AD-07 广告预加载断源（QQ浏览器 20.7.5.5035）。
+ * AD-07 广告预加载断源（QQ浏览器 20.8.5.5057）。
  *
  * <p>{@code PreFetchAdService} 在页面打开前后预取广告素材，用于信息流与
  * 页面级广告秒开。本功能不改变展示，只让预取请求不再发出，减少后台流量。

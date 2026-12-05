@@ -9,7 +9,7 @@
 [libxposed](https://github.com/libxposed) Modern API 102，纯 Java 实现，独立 APK，
 工程骨架与开关/诊断/回传链路参考 [静盒 QuietBox](https://github.com/yigenhuobah/quietbox)。
 
-- 适配基线：**QQ浏览器 20.7.5.5035（versionCode 20750500，34 个 Dex）**
+- 适配基线：**QQ浏览器 20.8.5.5057（versionCode 20850501，34 个 Dex）**
 - 作用域：`com.tencent.mtt`（仅主进程安装 hook）
 - 最低框架：libxposed API 102
 - 下载：[GitHub Releases](https://github.com/fengwenhua/quietqqliu/releases) /
@@ -17,7 +17,7 @@
 
 ## 功能
 
-| 编号 | key | 功能 | 主要挂载点（20.7.5.5035） |
+| 编号 | key | 功能 | 主要挂载点（20.8.5.5057） |
 |---|---|---|---|
 | AD-01 | `ad_splash` | 开屏广告 | `splash.v2.ams.a` 的 w/y/z/v/I/J、`AmsSplashAdkImpl` load/show、RMP `rmp.c/h`、`SplashPreloadManager` |
 | AD-02 | `ad_feed` | 推荐页信息流广告 | `FeedsNativeAdServiceImpl#getFeedsRequestAdInfo/prepareFeedsFirstStageAdReload/onNotify*`、`YLHFeedsAdManager#loadAd/validADCount/pickYLHFeedsAD`、`NHomeAdService#isValidData` |
@@ -33,6 +33,7 @@
 | AD-12 | `ad_vip` | 模拟悦读卡（免广告/直下） | `QBWupModule#pbSend` 的 `PrivilegeCenter/CheckUserStatus` 返回 OPENED/99 年 |
 | AD-13 | `ad_mask_pendant` | 热启动全屏/悬浮广告 | `CommonMaskService` 请求/展示、`nativead.utils.q#o` 挂件通知、`PendantView#e` 倒计时挂件、`AdMaskService` |
 | AD-14 | `ad_mine_carousel` | 我的页轮播位 | `HippyHorizontalScrollView#onLayout` 识别 + `Hippy.dom.b#W` 将 FlexNode 高度置 0；预加载数据过滤 BANNER |
+| AD-15 | `ad_search` | 搜索结果广告 | `SectionListAdapter#G` 过滤 `SectionType.AD`；`SearchResultWebViewInternal#onPageFinished` 注入搜狗结果页「广告」卡片过滤 |
 | UI-01 | `ui_update_dialog` | 更新弹窗 | `UpgradeDialogActivity#launch`、`UpgradeActiveActivity#onCreate`、`UpgradeService#canShowRedDot` |
 | PV-01 | `pv_clipboard_ad` | 剪贴板口令（默认关） | `ClipboardTokenHandler#handle`、`PasscodeClipboardConsumer#consume` |
 
@@ -60,7 +61,7 @@ BetterHeybox 的 AdFilterHook/DexKitResolver、ForbidAd4TieBa 的组合式 Modul
 FanqieHook 的 VIP 思路对本项目影响最大：**优先挂「广告取数/展示闸门」，而不是伪造账号权益**。
 小说阅读同样如此——拦 `NovelAdDataManager` 的章节广告取数，比伪造悦读卡更稳，也不依赖服务端。
 
-## QQ浏览器广告结构（20.7.5.5035 静态分析）
+## QQ浏览器广告结构（20.8.5.5057 静态分析）
 
 - **开屏**：`boot.browser.splash.v2`（AMS 腾讯广告 + RMP 运营位）。决策器 `v2.ams.a` 的
   w/y/z/v/I/J 返回 false 后走官方「无素材」分支；`SplashPreloadManager` 负责热启动预加载。
@@ -94,7 +95,7 @@ release 需要 `keystore.properties`（`storeFile/storePassword/keyAlias/keyPass
 
 ## 升级校验 / 文档
 
-QQ浏览器升级后，先跑锚点校验（类名 + 方法名 + 参数个数，109 条）：
+QQ浏览器升级后，先跑锚点校验（类名 + 方法名 + 参数个数，117 条）：
 
 ```bash
 python3 tools/check-anchors.py /path/to/base.apk
@@ -115,7 +116,7 @@ python3 tools/check-anchors.py /path/to/base.apk
 
 ## 下载看广告解锁（AD-10）
 
-小说 H5 阅读页点「看广告下载」时的实际链路（20.7.5.5035）：
+小说 H5 阅读页点「看广告下载」时的实际链路（20.8.5.5057）：
 
 1. 页面通过 `qb_bridge` 调 `OpenJsapiTbsAd`；
 2. 通用奖励弹窗 → `RewardDialogServiceImpl.showRewardDialog/preloadRewardAd`，
@@ -131,7 +132,7 @@ AD-10 不加载广告，直接按真实顺序回调「展示成功 → RewardFin
 
 ## 小说阅读器：模拟悦读卡（AD-12）
 
-20.7.5.5035 的小说阅读页是 Hippy 页面，广告和下载闸门都在 JS bundle
+20.8.5.5057 的小说阅读页是 Hippy 页面，广告和下载闸门都在 JS bundle
 （`novelReader/1850`）里：
 
 1. `AdUtils.getAdsBySDK()` 的第一行是 `if (await isAdlessAsync()) return null;`；
@@ -207,17 +208,33 @@ AD-11 的 `network.NetworkModule#fetch` 是 Hippy 框架层类，同样不受 JS
 补一条匹配即可。其余针对混淆类名的 AD-01~AD-09 在 APK 更新后也可能因混淆名漂移
 而 skip（诊断页会列出），这部分需要按版本重新核验锚点。
 
+## 搜索结果广告（AD-15）
+
+20.8.5 的搜索结果页包含两类推广：搜索结果列表里的 `SectionType.AD` 区块，
+以及搜狗结果页（`m.sogou.com/web/...`）服务端 HTML 中带「广告」角标的品牌卡。
+
+AD-15 做两层处理：
+
+1. 在 `searchdirect` 的 `SectionListAdapter#G(List, Function0)` 提交列表前，
+   移除 `SectionType.AD` 的 section / row；
+2. 在 `SearchResultWebViewInternal#onPageFinished` 后注入一段只针对
+   `sogou.com` 的 JS：查找文本为「广告」的角标，向上定位到高度 < 700px 的卡片
+   并隐藏，同时隐藏其父容器；用 `MutationObserver` 覆盖异步渲染，15 秒后自动断开。
+
+这段 JS 只处理带「广告」角标的卡片，不碰普通搜索结果；页面结构变化时最多不命中，
+不会影响搜索本身。搜狗下发的「热卖产品」商品聚合卡没有广告角标，按普通商品结果保留。
+
 ## 边界与风险
 
 - **服务端下发的广告无法本地消除**：本模块拦的是客户端「取数/展示」；若某个广告位完全由
   服务端拼进正文（例如部分 H5 阅读页），本地只能做展示层过滤，不能保证 100%。
-- **小说插件可能按需下载**：20.7.5.5035 的阅读器主体在 base dex，`qb.novelplugin` 资源
+- **小说插件可能按需下载**：20.8.5.5057 的阅读器主体在 base dex，`qb.novelplugin` 资源
   也可能由插件提供；若某版本把广告逻辑整体搬进插件，AD-04 的锚点会全部 miss，
   诊断页会显示 skip，此时需要针对插件 Dex 重新定位。
 - **下载广告解锁是「客户端回传成功」**：如果某个版本的 H5/服务端还会二次校验广告订单，
   下载可能仍被服务端拒绝；此时诊断页会显示 AD-10 命中但下载无效，需要改为伪造订单数据或放弃该路径。
 - **激励视频/看广告免广告会失效**：这是去广告的预期代价；服务端发奖不会因本地拦截而白给。
-- **版本漂移**：所有挂载点按 20.7.5.5035 定位，混淆类名/方法名可能随版本变化；
+- **版本漂移**：所有挂载点按 20.8.5.5057 定位，混淆类名/方法名可能随版本变化；
   失败会 fail-open，不会导致宿主崩溃，但功能会失效。
 - 本模块与腾讯官方无任何关联，仅供学习、研究和个人设备使用。
 

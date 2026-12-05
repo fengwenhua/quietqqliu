@@ -8,7 +8,7 @@ import java.lang.reflect.Method;
 import io.github.libxposed.api.XposedModule;
 
 /**
- * AD-03「我的」页面广告（QQ浏览器 20.7.5.5035）。
+ * AD-03「我的」页面广告（QQ浏览器 20.8.5.5057）。
  *
  * <p>「我的」页面的广告有两处：
  * <ul>

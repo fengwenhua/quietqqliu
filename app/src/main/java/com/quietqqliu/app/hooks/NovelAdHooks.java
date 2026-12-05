@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import io.github.libxposed.api.XposedModule;
 
 /**
- * AD-04 小说阅读广告（QQ浏览器 20.7.5.5035）。
+ * AD-04 小说阅读广告（QQ浏览器 20.8.5.5057）。
  *
  * <p>小说广告的本地数据中枢是 {@code com.tencent.mtt.external.novel.base.engine.g}
  * （NovelAdDataManager）。阅读器按 bookId/章节/位置向它取广告数据：

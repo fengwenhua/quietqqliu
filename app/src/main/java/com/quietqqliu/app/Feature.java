@@ -11,7 +11,7 @@ package com.quietqqliu.app;
  * 不注册 hook、不在设置页渲染。
  *
  * <p>默认值：AD/UI 默认开；PV 默认关。
- * 适配基线：QQ浏览器 20.7.5.5035（versionCode 20750500）。
+ * 适配基线：QQ浏览器 20.8.5.5057（versionCode 20850501）。
  */
 public enum Feature {
 
@@ -83,6 +83,11 @@ public enum Feature {
     /** AD-14 小说频道「我的」页轮播位：整张卡片隐藏（含广告/运营/VIP）。 */
     MINE_CAROUSEL_BLOCK("AD-14", "ad_mine_carousel",
             R.string.f_ad_mine_carousel_title, R.string.f_ad_mine_carousel_summary,
+            true, Group.AD, null),
+
+    /** AD-15 搜索结果广告：searchdirect 的 AD 区块与推广卡片。 */
+    SEARCH_AD_BLOCK("AD-15", "ad_search",
+            R.string.f_ad_search_title, R.string.f_ad_search_summary,
             true, Group.AD, null),
 
     /** UI-01 更新弹窗。 */

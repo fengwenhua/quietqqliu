@@ -8,7 +8,7 @@ import java.lang.reflect.Method;
 import io.github.libxposed.api.XposedModule;
 
 /**
- * AD-01 开屏广告（QQ浏览器 20.7.5.5035）。
+ * AD-01 开屏广告（QQ浏览器 20.8.5.5057）。
  *
  * <p>开屏有两条体系：
  * <ul>
@@ -72,23 +72,25 @@ final class SplashAdHooks {
                 HookKit.skipVoid(module, f, "AMS 素材加载跳过"));
     }
 
-    /** AMS 适配器：不 load、不 show，能力查询返回 false。 */
+    /**
+     * AMS 适配器：20.8.5 的 load/show 入口改名/改签名，按实际方法挂：
+     * H/P/c 初始化与预加载、b show、d fetch、O preload、Q 请求。
+     */
     private static void installAmsAdapter(XposedModule module, ClassLoader cl, Feature f) {
         Class<?> cls = HookKit.findClassOptional(module, f, cl, AMS_ADAPTER);
         if (cls == null) {
             return;
         }
-        skip(module, f, cls, "t", 3, "AmsSplashAdkImpl#t(load)");
-        skip(module, f, cls, "E", 7, "AmsSplashAdkImpl#E(show)");
-        skip(module, f, cls, "L", 6, "AmsSplashAdkImpl#L(show)");
-        skip(module, f, cls, "c", 6, "AmsSplashAdkImpl#c(show)");
-        skip(module, f, cls, "b", 2, "AmsSplashAdkImpl#b(attach)");
-        skip(module, f, cls, "F", 4, "AmsSplashAdkImpl#F(load)");
-        skip(module, f, cls, "M", 3, "AmsSplashAdkImpl#M(show)");
-
-        blockBoolean(module, f, cls, "G", 0, "AmsSplashAdkImpl#G");
-        blockBoolean(module, f, cls, "H", 0, "AmsSplashAdkImpl#H");
-        blockBoolean(module, f, cls, "I", 0, "AmsSplashAdkImpl#I");
+        skip(module, f, cls, "H", 7, "AmsSplashAdkImpl#H(init)");
+        skip(module, f, cls, "I", 4, "AmsSplashAdkImpl#I(init)");
+        skip(module, f, cls, "P", 6, "AmsSplashAdkImpl#P(preload)");
+        skip(module, f, cls, "c", 6, "AmsSplashAdkImpl#c(init)");
+        skip(module, f, cls, "b", 2, "AmsSplashAdkImpl#b(show)");
+        skip(module, f, cls, "d", 1, "AmsSplashAdkImpl#d(fetch)");
+        skip(module, f, cls, "u", 2, "AmsSplashAdkImpl#u(loadParams)");
+        skip(module, f, cls, "v", 3, "AmsSplashAdkImpl#v(loadParams)");
+        skip(module, f, cls, "O", 0, "AmsSplashAdkImpl#O(preload)");
+        skip(module, f, cls, "Q", 3, "AmsSplashAdkImpl#Q(request)");
     }
 
     /** RMP 运营闪屏：c/h 的 w/z 与 g/Q 是展示入口。 */

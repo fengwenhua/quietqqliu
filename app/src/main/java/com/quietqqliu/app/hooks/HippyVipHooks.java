@@ -16,7 +16,7 @@ import io.github.libxposed.api.XposedModule;
 /**
  * AD-12 模拟悦读卡（Hippy 小说阅读器）。
  *
- * <p>20.7.5.5035 的小说阅读器是 Hippy 页面，广告闸门完全在 JS 的
+ * <p>20.8.5.5057 的小说阅读器是 Hippy 页面，广告闸门完全在 JS 的
  * {@code src/pages/reader/ad/presenters/...} 里：
  * <ul>
  *   <li>{@code AdUtils.getAdsBySDK()} 第一步就是

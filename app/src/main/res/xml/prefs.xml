@@ -77,6 +77,10 @@
             android:icon="@drawable/ic_group_ad"
             android:key="ad_mask_pendant" />
 
+        <com.quietqqliu.app.MaterialSwitchPreference
+            android:icon="@drawable/ic_group_ad"
+            android:key="ad_search" />
+
     </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/group_ui">

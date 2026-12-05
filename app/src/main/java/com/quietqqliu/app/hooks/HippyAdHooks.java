@@ -13,7 +13,7 @@ import java.util.Set;
 import io.github.libxposed.api.XposedModule;
 
 /**
- * AD-11 Hippy 页面广告（QQ浏览器 20.7.5.5035）。
+ * AD-11 Hippy 页面广告（QQ浏览器 20.8.5.5057）。
  *
  * <p>小说阅读页、推荐、短剧等新页面都是 Hippy（React 风格）渲染，广告由
  * {@code @tencent/ads-sdk-qb-novelreader} 等 JS SDK 通过原生模块

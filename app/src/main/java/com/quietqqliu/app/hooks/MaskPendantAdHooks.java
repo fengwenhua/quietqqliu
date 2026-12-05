@@ -9,7 +9,7 @@ import java.lang.reflect.Method;
 import io.github.libxposed.api.XposedModule;
 
 /**
- * AD-13 热启动全屏倒计时广告 / 右下角悬浮挂件（QQ浏览器 20.7.5.5035）。
+ * AD-13 热启动全屏倒计时广告 / 右下角悬浮挂件（QQ浏览器 20.8.5.5057）。
  *
  * <p>实机表现：热启动（SplashActivity）结束后弹出全屏倒计时广告，倒计时结束或关闭时
  * 缩到右下角，变成带倒计时和「广告」小字的悬浮挂件。链路是：

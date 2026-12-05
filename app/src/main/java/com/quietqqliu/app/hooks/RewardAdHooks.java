@@ -9,7 +9,7 @@ import io.github.libxposed.api.XposedInterface;
 import io.github.libxposed.api.XposedModule;
 
 /**
- * AD-06 激励视频 /「看广告免广告」(QQ浏览器 20.7.5.5035)。
+ * AD-06 激励视频 /「看广告免广告」(QQ浏览器 20.8.5.5057)。
  *
  * <p>视频激励广告由 {@code RewardAdController} 驱动；Hippy 页面还可以通过
  * {@code QBBusinessADModule} 的 showAmsRewardVideoAD / preloadRewardAd /

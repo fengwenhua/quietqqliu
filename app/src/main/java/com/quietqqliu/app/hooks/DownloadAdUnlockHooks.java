@@ -12,7 +12,7 @@ import io.github.libxposed.api.XposedInterface;
 import io.github.libxposed.api.XposedModule;
 
 /**
- * AD-10 下载看广告解锁（QQ浏览器 20.7.5.5035）。
+ * AD-10 下载看广告解锁（QQ浏览器 20.8.5.5057）。
  *
  * <p>小说 H5 阅读页点「看广告下载」时，页面通过 {@code qb_bridge} 调用
  * {@code OpenJsapiTbsAd}，再由两条链路拉起奖励广告：

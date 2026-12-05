@@ -44,8 +44,8 @@
 6. 提交并推送 `main`；
 7. 打 tag 并推送，自动触发 release：
    ```bash
-   git tag v0.2.5
-   git push origin main v0.2.5
+   git tag v0.3.0
+   git push origin main v0.3.0
    ```
 8. 在 Actions 里确认 build/sign/publish 全部成功；
 9. 下载 Release APK，核对 SHA-256 与 `release-trust.properties` 的证书；
@@ -57,9 +57,9 @@
 - 仓库：`Xposed-Modules-Repo/io.github.fengwenhua.quietqqliu`
 - 首页：`module-README.md` 同步为模块仓 `README.md`
 - 简介：`module-SUMMARY` 同步为模块仓 `SUMMARY`
-- release tag：`{versionCode}-{versionName}`，例如 `7-0.2.5`
+- release tag：`{versionCode}-{versionName}`，例如 `8-0.3.0`
 - release 标题：`{versionName}`，正文使用同一份 release notes
-- 附件：`quietqqliu-{versionName}.apk`、`quietqqliu-{versionName}.apk.sha256`
+- 附件：`quietqqliu-{versionName}.apk`、`SHA256SUMS`
 
 模块仓的有效 release 至少包含一个 APK，tag 必须是 `VersionCode-VersionName`。
 首次发布前需要在 <https://modules.lsposed.org/submission> 提交新包申请，
@@ -84,7 +84,7 @@ git -C .local/module-repo push origin main <versionCode>-<versionName>
 open -a 'Google Chrome' \
   'https://github.com/Xposed-Modules-Repo/io.github.fengwenhua.quietqqliu/releases/new?tag=<versionCode>-<versionName>&title=<versionName>'
 
-# 3. 网页填写说明、上传 APK + .sha256，然后发布
+# 3. 网页填写说明、上传 APK + SHA256SUMS，然后发布
 python3 scripts/module-browser-upload.py inspect
 python3 scripts/module-browser-upload.py upload
 python3 scripts/module-browser-upload.py publish

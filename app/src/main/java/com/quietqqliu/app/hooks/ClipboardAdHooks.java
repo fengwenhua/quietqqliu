@@ -8,7 +8,7 @@ import java.lang.reflect.Method;
 import io.github.libxposed.api.XposedModule;
 
 /**
- * PV-01 剪贴板广告口令（QQ浏览器 20.7.5.5035）。
+ * PV-01 剪贴板广告口令（QQ浏览器 20.8.5.5057）。
  *
  * <p>QQ浏览器会读取剪贴板里的口令串并弹广告/活动引导，入口是
  * {@code ClipboardTokenHandler.handle(String, callback)}；{@code PasscodeClipboardConsumer}

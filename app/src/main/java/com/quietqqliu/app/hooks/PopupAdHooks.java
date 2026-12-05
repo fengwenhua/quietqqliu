@@ -8,7 +8,7 @@ import java.lang.reflect.Method;
 import io.github.libxposed.api.XposedModule;
 
 /**
- * AD-09 弹窗/插屏广告（QQ浏览器 20.7.5.5035）。
+ * AD-09 弹窗/插屏广告（QQ浏览器 20.8.5.5057）。
  *
  * <p>H5 页面里的广告弹窗/插屏通过 {@code H5AdManager.b(QBWebView, JSONObject, String)}
  * 分发；信息流「看广告免广告」浮层由 {@code FeedsAdFreeDialog.p(...)} 展示。

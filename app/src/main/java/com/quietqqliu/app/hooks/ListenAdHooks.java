@@ -8,7 +8,7 @@ import java.lang.reflect.Method;
 import io.github.libxposed.api.XposedModule;
 
 /**
- * AD-05 听书广告（QQ浏览器 20.7.5.5035）。
+ * AD-05 听书广告（QQ浏览器 20.8.5.5057）。
  *
  * <p>听书页基于 NVF 短视频信息流框架，广告通过
  * {@code com.tencent.mtt.nvf.business.ad.NVFAdHolder} 绑定到页面组件，
@@ -42,19 +42,20 @@ final class ListenAdHooks {
 
             Class<?> video = HookKit.findClassOptional(module, f, cl, AD_VIDEO_LOGIC);
             if (video != null) {
-                skip(module, f, video, "T1", 1, "AdVideoLogic#T1(更新广告组件)");
-                Method h2 = HookKit.findByNameAndArity(module, f, video, "h2", 0);
-                HookKit.install(module, f, "AdVideoLogic#h2", h2,
-                        HookKit.constBool(module, f, "广告视频判定=否", false));
-                Method i2 = HookKit.findByNameAndArity(module, f, video, "i2", 0);
-                HookKit.install(module, f, "AdVideoLogic#i2", i2,
-                        HookKit.constBool(module, f, "广告视频判定=否", false));
+                // 20.8.5：R1(onUpdateComponent) 是广告绑定入口，T1/n2/o2 是广告预加载。
+                skip(module, f, video, "R1", 1, "AdVideoLogic#R1(广告绑定)");
+                skip(module, f, video, "T1", 2, "AdVideoLogic#T1(广告预加载)");
+                skip(module, f, video, "n2", 2, "AdVideoLogic#n2(广告预加载)");
+                skip(module, f, video, "o2", 2, "AdVideoLogic#o2(广告预加载)");
             }
 
             Class<?> block = HookKit.findClassOptional(module, f, cl, AD_BLOCK_LOGIC);
             if (block != null) {
-                skip(module, f, block, "A1", 0, "AdBlockLogic#A1");
-                skip(module, f, block, "D1", 0, "AdBlockLogic#D1");
+                // 20.8.5：y1(onActive)、f2(startBlock)、e2/a2 是广告遮挡/输入锁入口。
+                skip(module, f, block, "y1", 0, "AdBlockLogic#y1(开始遮挡)");
+                skip(module, f, block, "f2", 1, "AdBlockLogic#f2(startBlock)");
+                skip(module, f, block, "e2", 0, "AdBlockLogic#e2(jumpAfterHandle)");
+                skip(module, f, block, "a2", 0, "AdBlockLogic#a2(blockSliceHandle)");
             }
 
             HookState.note(f, "听书：NVFAdHolder + AdVideoLogic");

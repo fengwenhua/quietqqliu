@@ -9,7 +9,7 @@ import java.util.Collections;
 import io.github.libxposed.api.XposedModule;
 
 /**
- * AD-02 推荐页信息流广告（QQ浏览器 20.7.5.5035）。
+ * AD-02 推荐页信息流广告（QQ浏览器 20.8.5.5057）。
  *
  * <p>「推荐」列表的广告由两层组成：
  * <ul>
